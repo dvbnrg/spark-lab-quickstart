@@ -1,4 +1,4 @@
-.PHONY: help up down restart ps logs submit shell clean
+.PHONY: help up down restart ps logs submit e2e shell clean
 
 COMPOSE        := docker compose
 MASTER_SVC     := spark-master
@@ -28,6 +28,9 @@ submit: up ## Submit demo.py to the Spark cluster
 	$(COMPOSE) exec -T $(MASTER_SVC) /opt/spark/bin/spark-submit \
 		--master $(MASTER_URL) \
 		$(SCRIPT_IN_CONT)
+
+e2e: ## Full end-to-end run (up, submit, down)
+	$(MAKE) submit; rc=$$?; $(MAKE) down; exit $$rc
 
 shell: ## Open an interactive shell in spark-master
 	$(COMPOSE) exec $(MASTER_SVC) /bin/bash

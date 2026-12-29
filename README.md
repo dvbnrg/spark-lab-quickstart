@@ -223,6 +223,7 @@ Run `make help` (or `make`) to list all [`makefile`](makefile) targets:
 | `ps` | Show container status |
 | `logs` | Follow cluster logs |
 | `submit` | Start the cluster (if needed) and submit `demo.py` |
+| `e2e` | Full end-to-end run (`up`, `submit`, `down`) |
 | `shell` | Open an interactive bash shell in `spark-master` |
 | `clean` | Remove containers, volumes, and orphans |
 
